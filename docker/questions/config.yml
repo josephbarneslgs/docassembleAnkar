@@ -1,0 +1,30 @@
+## Docassemble configuration for Ankar internal contracts
+## This file is mounted read-only into the container.
+## Sensitive values (passwords, keys) come from environment variables.
+
+metadata:
+  title: Ankar Contracts
+  short title: Ankar
+
+## Custom branding
+navigation bar title: Ankar Contracts
+# Brand colours match ankar-theme.css
+# navbar color: "#0f2d4a"
+
+## Extra CSS and JS injected on every page
+javascript:
+  - /static/custom/js/ankar-ui.js
+
+css:
+  - /static/custom/css/ankar-theme.css
+
+## Footer
+footer: |
+  &copy; Ankar &mdash; Internal Use Only &mdash; Confidential
+
+## Interview list shown on the homepage
+interview list:
+  - /questions/nda.yml
+  - /questions/service-agreement.yml
+  - /questions/employment-offer.yml
+  - /questions/vendor-agreement.yml

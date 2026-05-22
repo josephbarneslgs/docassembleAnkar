@@ -1,0 +1,226 @@
+---
+metadata:
+  title: Professional Services Agreement
+  short title: Services Agreement
+  description: Create a professional services / consulting agreement.
+  authors:
+    - name: Ankar Legal
+  revision_date: 2025-01-01
+---
+features:
+  css:
+    - /static/custom/css/ankar-theme.css
+  javascript:
+    - /static/custom/js/ankar-ui.js
+  progress bar: True
+  show progress bar percentage: True
+  navigation: True
+  navigation back button: True
+---
+sections:
+  - intro: Overview
+  - parties: Parties
+  - services: Services & Deliverables
+  - payment: Payment Terms
+  - terms: Agreement Terms
+  - review: Review & Download
+---
+objects:
+  - client: Individual
+  - provider: Individual
+---
+mandatory: True
+code: |
+  multi_user = False
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# INTRO
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Professional Services Agreement
+subquestion: |
+  This interview generates a Professional Services Agreement (PSA) between a
+  client and a service provider. It covers scope of work, payment, IP
+  ownership, and termination.
+
+  Have ready: company names, addresses, a description of the services, and
+  the billing rate or project fee.
+field: intro_seen
+section: intro
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# PARTIES
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Client Details
+fields:
+  - Full Legal Name: client.name.text
+  - Contact Name: client.contact_name
+  - Street Address: client.address.address
+  - City: client.address.city
+  - State: client.address.state
+  - ZIP: client.address.zip
+  - Country: client.address.country
+    default: United States
+  - Email: client.email
+    datatype: email
+section: parties
+---
+question: |
+  Service Provider Details
+fields:
+  - Full Legal Name: provider.name.text
+  - Contact Name: provider.contact_name
+  - Street Address: provider.address.address
+  - City: provider.address.city
+  - State: provider.address.state
+  - ZIP: provider.address.zip
+  - Country: provider.address.country
+    default: United States
+  - Email: provider.email
+    datatype: email
+section: parties
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# SERVICES
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Scope of Services
+fields:
+  - Description of Services: services_description
+    datatype: area
+    rows: 5
+    hint: |
+      Describe what the provider will do. Be specific about deliverables,
+      timelines, and any milestones.
+  - Deliverables: deliverables
+    datatype: area
+    rows: 3
+    hint: e.g. Weekly progress reports, final software build, training session.
+  - Does the provider retain any subcontractors?: allow_subcontractors
+    datatype: yesnoradio
+    default: False
+  - IP Ownership: ip_owner
+    input type: radio
+    choices:
+      - Client owns all work product (Work for Hire): client
+      - Provider retains IP, grants license to Client: provider
+      - Joint ownership: joint
+    default: client
+section: services
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# PAYMENT
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Payment Terms
+fields:
+  - Fee Structure: fee_structure
+    input type: radio
+    choices:
+      - Fixed Project Fee: fixed
+      - Hourly Rate: hourly
+      - Monthly Retainer: retainer
+  - Amount ($): fee_amount
+    datatype: currency
+  - Currency: fee_currency
+    default: USD
+  - Payment Schedule: payment_schedule
+    input type: radio
+    choices:
+      - Net 15: net15
+      - Net 30: net30
+      - Net 45: net45
+      - Upon delivery: delivery
+    default: net30
+  - Late Payment Interest (% per month): late_interest
+    datatype: number
+    default: 1.5
+  - Expenses Reimbursed?: reimburse_expenses
+    datatype: yesnoradio
+    default: False
+  - Expense Cap ($): expense_cap
+    datatype: currency
+    show if: reimburse_expenses
+    default: 1000
+section: payment
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# TERMS
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Agreement Terms & Conditions
+fields:
+  - Effective Date: effective_date
+    datatype: date
+    default: ${ today() }
+  - End Date (leave blank for open-ended): end_date
+    datatype: date
+    required: False
+  - Termination Notice (days): termination_notice_days
+    datatype: integer
+    default: 30
+  - Non-Compete Clause: non_compete
+    datatype: yesnoradio
+    default: False
+  - Non-Compete Duration (months): non_compete_months
+    datatype: integer
+    show if: non_compete
+    default: 12
+  - Non-Solicitation Clause: non_solicitation
+    datatype: yesnoradio
+    default: True
+  - Governing Law (State): governing_law
+    default: Delaware
+  - Dispute Resolution: dispute_resolution
+    input type: radio
+    choices:
+      - Binding Arbitration: arbitration
+      - Litigation (Courts): litigation
+    default: arbitration
+section: terms
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# REVIEW
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Review Your Services Agreement
+subquestion: |
+  | Field | Value |
+  |---|---|
+  | Client | ${ client.name } |
+  | Provider | ${ provider.name } |
+  | Fee Structure | ${ fee_structure.capitalize() } |
+  | Amount | $${ '{:,.2f}'.format(fee_amount) } ${ fee_currency } |
+  | Payment | ${ payment_schedule } |
+  | Effective Date | ${ format_date(effective_date) } |
+  | IP Owner | ${ ip_owner.capitalize() } |
+  | Governing Law | ${ governing_law } |
+  | Dispute Resolution | ${ dispute_resolution.capitalize() } |
+
+  Click **Generate Agreement** to create your document.
+field: review_confirmed
+section: review
+buttons:
+  - Generate Agreement: True
+---
+mandatory: True
+question: |
+  Your Services Agreement Is Ready
+subquestion: |
+  The Professional Services Agreement between **${ client.name }** and
+  **${ provider.name }** has been prepared.
+
+  ${ action_button_html(url_of('download_psa'), label='Download Agreement (DOCX)', icon='file-word', color='primary') }
+
+  ---
+  *Review with qualified counsel before execution.*
+buttons:
+  - Start Over: restart
+---

@@ -1,0 +1,247 @@
+---
+metadata:
+  title: Employment Offer Letter
+  short title: Offer Letter
+  description: Generate a compliant, professional employment offer letter.
+  authors:
+    - name: Ankar People Ops
+  revision_date: 2025-01-01
+---
+features:
+  css:
+    - /static/custom/css/ankar-theme.css
+  javascript:
+    - /static/custom/js/ankar-ui.js
+  progress bar: True
+  show progress bar percentage: True
+  navigation: True
+  navigation back button: True
+---
+sections:
+  - company: Company
+  - candidate: Candidate
+  - role: Role & Compensation
+  - benefits: Benefits
+  - terms: Employment Terms
+  - review: Review & Download
+---
+objects:
+  - company: Person
+  - candidate: Individual
+---
+mandatory: True
+code: |
+  multi_user = False
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# COMPANY
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Company Information
+fields:
+  - Company Legal Name: company.name.text
+  - Hiring Manager Name: hiring_manager_name
+  - Hiring Manager Title: hiring_manager_title
+    default: Director of Human Resources
+  - Company Address: company.address.address
+  - City: company.address.city
+  - State: company.address.state
+  - ZIP: company.address.zip
+section: company
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# CANDIDATE
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Candidate Details
+fields:
+  - First Name: candidate.name.first
+  - Last Name: candidate.name.last
+  - Preferred Name (if different): candidate.preferred_name
+    required: False
+  - Email Address: candidate.email
+    datatype: email
+  - Mailing Address: candidate.address.address
+  - City: candidate.address.city
+  - State: candidate.address.state
+  - ZIP: candidate.address.zip
+section: candidate
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# ROLE & COMPENSATION
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Role & Compensation
+fields:
+  - Job Title: job_title
+  - Department: department
+  - Start Date: start_date
+    datatype: date
+  - Work Location: work_location
+    input type: radio
+    choices:
+      - On-site: onsite
+      - Remote: remote
+      - Hybrid: hybrid
+    default: hybrid
+  - Office Location (if applicable): office_location
+    required: False
+    hint: e.g. New York, NY
+  - Employment Type: employment_type
+    input type: radio
+    choices:
+      - Full-Time: full_time
+      - Part-Time: part_time
+      - Contract: contract
+    default: full_time
+  - FLSA Classification: flsa
+    input type: radio
+    choices:
+      - Exempt (salaried): exempt
+      - Non-Exempt (hourly): non_exempt
+    default: exempt
+  - Annual Salary ($): base_salary
+    datatype: currency
+    show if:
+      variable: flsa
+      is: exempt
+  - Hourly Rate ($): hourly_rate
+    datatype: currency
+    show if:
+      variable: flsa
+      is: non_exempt
+  - Sign-On Bonus ($): sign_on_bonus
+    datatype: currency
+    default: 0
+  - Sign-On Repayment Period (months): sign_on_repayment_months
+    datatype: integer
+    default: 12
+    show if:
+      code: sign_on_bonus > 0
+  - Equity (Stock / Options): equity_offered
+    datatype: yesnoradio
+    default: False
+  - Equity Details: equity_details
+    datatype: area
+    rows: 2
+    show if: equity_offered
+    required: False
+section: role
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# BENEFITS
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Benefits Package
+fields:
+  - Health Insurance: health_insurance
+    datatype: yesnoradio
+    default: True
+  - Dental Insurance: dental_insurance
+    datatype: yesnoradio
+    default: True
+  - Vision Insurance: vision_insurance
+    datatype: yesnoradio
+    default: True
+  - 401(k) / Retirement Plan: retirement_plan
+    datatype: yesnoradio
+    default: True
+  - Employer Match: employer_match
+    datatype: yesnoradio
+    default: True
+    show if: retirement_plan
+  - Employer Match %: match_percent
+    datatype: number
+    default: 4
+    show if: employer_match
+  - PTO Days per Year: pto_days
+    datatype: integer
+    default: 15
+  - Sick Days per Year: sick_days
+    datatype: integer
+    default: 10
+  - Remote Work Stipend ($): remote_stipend
+    datatype: currency
+    default: 0
+  - Professional Development Budget ($): pd_budget
+    datatype: currency
+    default: 1500
+  - Additional Benefits: additional_benefits
+    datatype: area
+    rows: 2
+    required: False
+    hint: Describe any other perks (gym, commuter, parental leave, etc.)
+section: benefits
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# TERMS
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Employment Terms
+fields:
+  - At-Will Employment: at_will
+    datatype: yesnoradio
+    default: True
+  - Background Check Required: background_check
+    datatype: yesnoradio
+    default: True
+  - Drug Screening Required: drug_screen
+    datatype: yesnoradio
+    default: False
+  - Offer Expiry Date: offer_expiry
+    datatype: date
+    default: ${ today().plus(days=7) }
+  - Governing Law (State): governing_law
+    default: Delaware
+  - IP / Inventions Assignment: ip_assignment
+    datatype: yesnoradio
+    default: True
+  - Non-Solicitation Agreement: non_solicitation
+    datatype: yesnoradio
+    default: True
+section: terms
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# REVIEW
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Review Offer Letter
+subquestion: |
+  | Field | Value |
+  |---|---|
+  | Candidate | ${ candidate.name } |
+  | Job Title | ${ job_title } |
+  | Department | ${ department } |
+  | Start Date | ${ format_date(start_date) } |
+  | Work Location | ${ work_location.capitalize() } |
+  | Employment Type | ${ employment_type.replace('_', '-').title() } |
+  | ${ "Annual Salary" if flsa == "exempt" else "Hourly Rate" } | $${ '{:,.2f}'.format(base_salary if flsa == "exempt" else hourly_rate) } |
+  | Sign-On Bonus | ${ "$" + '{:,.2f}'.format(sign_on_bonus) if sign_on_bonus > 0 else "None" } |
+  | PTO | ${ pto_days } days |
+  | Offer Expires | ${ format_date(offer_expiry) } |
+
+  Click **Generate Offer Letter** to create your document.
+field: review_confirmed
+section: review
+buttons:
+  - Generate Offer Letter: True
+---
+mandatory: True
+question: |
+  Offer Letter Ready
+subquestion: |
+  The employment offer letter for **${ candidate.name }** has been prepared.
+
+  ${ action_button_html(url_of('download_offer'), label='Download Offer Letter (DOCX)', icon='file-word', color='primary') }
+
+  ---
+  *Consult HR counsel before sending. This is a draft only.*
+buttons:
+  - Start Over: restart
+---

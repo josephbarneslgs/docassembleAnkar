@@ -1,0 +1,19 @@
+# Secrets — never commit these
+.env
+
+# Docker volumes (if bind-mounted locally)
+data/
+pgdata/
+redisdata/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc

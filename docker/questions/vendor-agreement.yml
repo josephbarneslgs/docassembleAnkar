@@ -1,0 +1,211 @@
+---
+metadata:
+  title: Vendor Agreement
+  short title: Vendor Agreement
+  description: Generate a vendor / supplier agreement.
+  authors:
+    - name: Ankar Procurement
+  revision_date: 2025-01-01
+---
+features:
+  css:
+    - /static/custom/css/ankar-theme.css
+  javascript:
+    - /static/custom/js/ankar-ui.js
+  progress bar: True
+  show progress bar percentage: True
+  navigation: True
+  navigation back button: True
+---
+sections:
+  - parties: Parties
+  - goods_services: Goods & Services
+  - payment: Payment & Invoicing
+  - terms: Terms & Compliance
+  - review: Review & Download
+---
+objects:
+  - buyer: Individual
+  - vendor: Individual
+---
+mandatory: True
+code: |
+  multi_user = False
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# PARTIES
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Buyer (Your Company)
+fields:
+  - Company Name: buyer.name.text
+  - Contact Name: buyer.contact_name
+  - Address: buyer.address.address
+  - City: buyer.address.city
+  - State: buyer.address.state
+  - ZIP: buyer.address.zip
+  - Country: buyer.address.country
+    default: United States
+  - Email: buyer.email
+    datatype: email
+section: parties
+---
+question: |
+  Vendor / Supplier Details
+fields:
+  - Vendor Legal Name: vendor.name.text
+  - Contact Name: vendor.contact_name
+  - Address: vendor.address.address
+  - City: vendor.address.city
+  - State: vendor.address.state
+  - ZIP: vendor.address.zip
+  - Country: vendor.address.country
+    default: United States
+  - Email: vendor.email
+    datatype: email
+  - Tax ID / EIN: vendor.tax_id
+    required: False
+section: parties
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# GOODS & SERVICES
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Goods & Services
+fields:
+  - What is the vendor providing?: supply_type
+    input type: radio
+    choices:
+      - Goods / Products: goods
+      - Services: services
+      - Both Goods and Services: both
+  - Description of Goods / Services: supply_description
+    datatype: area
+    rows: 4
+    hint: Be specific — include product names, model numbers, or service categories.
+  - Delivery / Performance Deadline: delivery_date
+    datatype: date
+  - Acceptance Criteria: acceptance_criteria
+    datatype: area
+    rows: 3
+    required: False
+    hint: Describe quality standards, inspection rights, or acceptance testing procedures.
+  - Warranty Period (months): warranty_months
+    datatype: integer
+    default: 12
+section: goods_services
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# PAYMENT
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Payment & Invoicing
+fields:
+  - Total Contract Value ($): contract_value
+    datatype: currency
+  - Currency: contract_currency
+    default: USD
+  - Payment Terms: payment_terms
+    input type: radio
+    choices:
+      - Net 30: net30
+      - Net 45: net45
+      - Net 60: net60
+      - Upon Delivery: delivery
+    default: net30
+  - Purchase Order Required?: po_required
+    datatype: yesnoradio
+    default: True
+  - Early Payment Discount (% if paid in 10 days): early_discount
+    datatype: number
+    default: 0
+  - Late Payment Penalty (% per month): late_penalty
+    datatype: number
+    default: 1.5
+section: payment
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# TERMS
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Agreement Terms & Compliance
+fields:
+  - Effective Date: effective_date
+    datatype: date
+    default: ${ today() }
+  - Agreement End Date: end_date
+    datatype: date
+  - Auto-Renewal: auto_renew
+    datatype: yesnoradio
+    default: False
+  - Termination Notice (days): termination_notice
+    datatype: integer
+    default: 30
+  - Confidentiality Clause: confidentiality
+    datatype: yesnoradio
+    default: True
+  - Insurance Requirements: insurance_required
+    datatype: yesnoradio
+    default: True
+  - Minimum Insurance Coverage ($): insurance_amount
+    datatype: currency
+    default: 1000000
+    show if: insurance_required
+  - Indemnification: indemnification
+    datatype: yesnoradio
+    default: True
+  - Force Majeure: force_majeure
+    datatype: yesnoradio
+    default: True
+  - Governing Law (State): governing_law
+    default: Delaware
+  - Dispute Resolution: dispute_resolution
+    input type: radio
+    choices:
+      - Binding Arbitration (AAA): arbitration
+      - Courts (Litigation): litigation
+    default: arbitration
+section: terms
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# REVIEW
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Review Vendor Agreement
+subquestion: |
+  | Field | Value |
+  |---|---|
+  | Buyer | ${ buyer.name } |
+  | Vendor | ${ vendor.name } |
+  | Supply Type | ${ supply_type.capitalize() } |
+  | Contract Value | $${ '{:,.2f}'.format(contract_value) } ${ contract_currency } |
+  | Payment Terms | ${ payment_terms } |
+  | Effective Date | ${ format_date(effective_date) } |
+  | End Date | ${ format_date(end_date) } |
+  | Governing Law | ${ governing_law } |
+
+  Click **Generate Agreement** to download your document.
+field: review_confirmed
+section: review
+buttons:
+  - Generate Agreement: True
+---
+mandatory: True
+question: |
+  Vendor Agreement Ready
+subquestion: |
+  The Vendor Agreement between **${ buyer.name }** and **${ vendor.name }**
+  has been prepared.
+
+  ${ action_button_html(url_of('download_vendor'), label='Download Vendor Agreement (DOCX)', icon='file-word', color='primary') }
+
+  ---
+  *Review with procurement and legal before execution.*
+buttons:
+  - Start Over: restart
+---

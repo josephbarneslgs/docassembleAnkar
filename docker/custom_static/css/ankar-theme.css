@@ -1,0 +1,500 @@
+/* ============================================================
+   Ankar Internal Contracts — Custom Docassemble Theme
+   ============================================================ */
+
+:root {
+  --ankar-navy:       #0f2d4a;
+  --ankar-blue:       #1a6096;
+  --ankar-accent:     #2eaadc;
+  --ankar-light:      #e8f4fc;
+  --ankar-white:      #ffffff;
+  --ankar-grey-100:   #f5f7f9;
+  --ankar-grey-200:   #e2e8ee;
+  --ankar-grey-600:   #6b7a8d;
+  --ankar-text:       #1e2d3d;
+  --ankar-danger:     #d9534f;
+  --ankar-success:    #28a745;
+  --border-radius:    8px;
+  --shadow-sm:        0 2px 8px rgba(15,45,74,0.08);
+  --shadow-md:        0 4px 20px rgba(15,45,74,0.14);
+  --transition:       0.2s ease;
+  --font-sans:        'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ---- Google Font import ---- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ---- Base reset ---- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ankar-text);
+  background: var(--ankar-grey-100);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+  background: var(--ankar-navy) !important;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--ankar-white) !important;
+  letter-spacing: -0.01em;
+}
+
+.navbar-brand .brand-logo {
+  width: 32px;
+  height: 32px;
+  background: var(--ankar-accent);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.navbar-brand .brand-sub {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.55);
+  display: block;
+  line-height: 1;
+  margin-top: 1px;
+}
+
+.navbar .nav-link {
+  color: rgba(255,255,255,0.75) !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color var(--transition);
+  padding: 0.5rem 0.85rem !important;
+  border-radius: 6px;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--ankar-white) !important;
+  background: rgba(255,255,255,0.1);
+}
+
+.navbar-toggler {
+  border-color: rgba(255,255,255,0.3) !important;
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* ============================================================
+   HERO / MAIN CONTENT WRAPPER
+   ============================================================ */
+#dabody {
+  min-height: calc(100vh - 60px);
+  padding: 2.5rem 1rem 4rem;
+}
+
+/* ============================================================
+   CARD SHELL (wraps every interview)
+   ============================================================ */
+.dacontent, .da-form-group, .daquestionblock {
+  background: var(--ankar-white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  padding: 2rem 2.25rem;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* Progress bar track */
+.da-progress-container {
+  max-width: 780px;
+  margin: 0 auto 1.25rem;
+}
+
+.progress {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--ankar-grey-200);
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--ankar-blue), var(--ankar-accent));
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.daquestionblock h1,
+.daquestionblock h2,
+.daquestionblock h3,
+.dacontent h1,
+.dacontent h2,
+.dacontent h3 {
+  font-weight: 700;
+  color: var(--ankar-navy);
+  margin-bottom: 0.5rem;
+}
+
+.daquestion {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ankar-navy);
+  line-height: 1.3;
+  margin-bottom: 0.25rem;
+}
+
+.dasubquestion {
+  font-size: 0.95rem;
+  color: var(--ankar-grey-600);
+  margin-bottom: 1.5rem;
+}
+
+/* ============================================================
+   FORM CONTROLS
+   ============================================================ */
+.form-control,
+.form-select,
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input[type="number"],
+textarea,
+select {
+  border: 1.5px solid var(--ankar-grey-200);
+  border-radius: var(--border-radius);
+  padding: 0.6rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--ankar-text);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  background: var(--ankar-white);
+  width: 100%;
+}
+
+.form-control:focus,
+.form-select:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--ankar-accent);
+  box-shadow: 0 0 0 3px rgba(46,170,220,0.18);
+  outline: none;
+}
+
+label,
+.da-field-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ankar-navy);
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn, button[type="submit"] {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: var(--border-radius);
+  padding: 0.6rem 1.35rem;
+  transition: all var(--transition);
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-primary, .danavbutton {
+  background: var(--ankar-blue) !important;
+  color: var(--ankar-white) !important;
+  border: none !important;
+}
+
+.btn-primary:hover, .danavbutton:hover {
+  background: var(--ankar-navy) !important;
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.btn-secondary, .dabackbutton {
+  background: var(--ankar-grey-200) !important;
+  color: var(--ankar-text) !important;
+  border: none !important;
+}
+
+.btn-secondary:hover, .dabackbutton:hover {
+  background: #d0d9e3 !important;
+}
+
+.btn-success, .dacompletebutton {
+  background: var(--ankar-success) !important;
+  color: white !important;
+  border: none !important;
+}
+
+/* ============================================================
+   CHECKBOX & RADIO
+   ============================================================ */
+.form-check-input {
+  width: 1.1em;
+  height: 1.1em;
+  border: 1.5px solid var(--ankar-grey-200);
+  border-radius: 4px;
+  cursor: pointer;
+  accent-color: var(--ankar-blue);
+}
+
+.form-check-label {
+  font-weight: 400;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* ============================================================
+   ALERTS & NOTES
+   ============================================================ */
+.alert {
+  border-radius: var(--border-radius);
+  border: none;
+  font-size: 0.9rem;
+}
+
+.alert-info {
+  background: var(--ankar-light);
+  color: var(--ankar-blue);
+}
+
+.alert-warning {
+  background: #fff8e6;
+  color: #856404;
+}
+
+.alert-danger {
+  background: #fff0f0;
+  color: var(--ankar-danger);
+}
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+.table {
+  font-size: 0.875rem;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table thead th {
+  background: var(--ankar-navy);
+  color: var(--ankar-white);
+  font-weight: 600;
+  border: none;
+  padding: 0.75rem 1rem;
+}
+
+.table thead th:first-child { border-radius: 8px 0 0 0; }
+.table thead th:last-child  { border-radius: 0 8px 0 0; }
+
+.table tbody tr {
+  transition: background var(--transition);
+}
+
+.table tbody tr:hover {
+  background: var(--ankar-grey-100);
+}
+
+.table tbody td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--ankar-grey-200);
+  vertical-align: middle;
+}
+
+/* ============================================================
+   SIDEBAR / SECTION STEPS
+   ============================================================ */
+.da-step-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.da-step-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--ankar-grey-600);
+  font-weight: 500;
+  transition: background var(--transition);
+}
+
+.da-step-list li.active {
+  background: var(--ankar-light);
+  color: var(--ankar-blue);
+  font-weight: 600;
+}
+
+.da-step-list li.done {
+  color: var(--ankar-success);
+}
+
+.step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ankar-grey-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.da-step-list li.active .step-num {
+  background: var(--ankar-blue);
+  color: #fff;
+}
+
+.da-step-list li.done .step-num {
+  background: var(--ankar-success);
+  color: #fff;
+}
+
+/* ============================================================
+   DASHBOARD / LANDING CARDS
+   ============================================================ */
+.contract-card {
+  background: var(--ankar-white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+  border-top: 4px solid var(--ankar-blue);
+  transition: box-shadow var(--transition), transform var(--transition);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contract-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  color: inherit;
+  text-decoration: none;
+}
+
+.contract-card .card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--ankar-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.25rem;
+}
+
+.contract-card .card-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--ankar-blue);
+}
+
+.contract-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ankar-navy);
+  margin: 0;
+}
+
+.contract-card p {
+  font-size: 0.85rem;
+  color: var(--ankar-grey-600);
+  margin: 0;
+}
+
+/* ============================================================
+   DOCUMENT PREVIEW PANEL
+   ============================================================ */
+.doc-preview {
+  background: var(--ankar-grey-100);
+  border: 1.5px dashed var(--ankar-grey-200);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--ankar-grey-600);
+  text-align: center;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer, .dafooter {
+  background: var(--ankar-navy);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  font-size: 0.78rem;
+  padding: 1rem;
+  margin-top: auto;
+}
+
+/* ============================================================
+   RESPONSIVE TWEAKS
+   ============================================================ */
+@media (max-width: 768px) {
+  .dacontent, .da-form-group, .daquestionblock {
+    padding: 1.25rem 1rem;
+  }
+
+  #dabody {
+    padding: 1.25rem 0.5rem 3rem;
+  }
+}
+
+/* ============================================================
+   DOCASSEMBLE SPECIFICS (override bootstrap defaults)
+   ============================================================ */
+.datitle { display: none; } /* hide default title bar if custom brand shown */
+
+.da-field-hint {
+  font-size: 0.8rem;
+  color: var(--ankar-grey-600);
+  margin-top: 0.2rem;
+}
+
+.da-invalid-feedback {
+  color: var(--ankar-danger);
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+}
+
+.dapagenumber {
+  font-size: 0.78rem;
+  color: var(--ankar-grey-600);
+  text-align: right;
+  margin-bottom: 0.5rem;
+}

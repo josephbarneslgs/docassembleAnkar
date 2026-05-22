@@ -1,0 +1,74 @@
+---
+metadata:
+  title: Ankar Contract Center
+  short title: Contract Center
+  description: Internal contract management hub.
+---
+features:
+  css:
+    - /static/custom/css/ankar-theme.css
+  javascript:
+    - /static/custom/js/ankar-ui.js
+---
+mandatory: True
+question: |
+  <div class="text-center mb-4">
+    <div style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;background:var(--ankar-navy);border-radius:14px;margin-bottom:1rem;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    </div>
+    <h1 style="font-size:1.75rem;font-weight:800;color:var(--ankar-navy);margin:0;">Ankar Contract Center</h1>
+    <p style="color:var(--ankar-grey-600);font-size:0.95rem;margin-top:0.4rem;">Select a contract type to get started. Each interview takes 3–10 minutes.</p>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">
+      <a href="${ interview_url(i='questions/nda.yml') }" class="contract-card">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3>Non-Disclosure Agreement</h3>
+        <p>Mutual or one-way NDA to protect confidential information.</p>
+        <span style="font-size:0.78rem;color:var(--ankar-accent);font-weight:600;margin-top:auto;">Start &rarr;</span>
+      </a>
+    </div>
+    <div class="col-md-6">
+      <a href="${ interview_url(i='questions/service-agreement.yml') }" class="contract-card">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Services Agreement</h3>
+        <p>Professional services / consulting engagement agreement.</p>
+        <span style="font-size:0.78rem;color:var(--ankar-accent);font-weight:600;margin-top:auto;">Start &rarr;</span>
+      </a>
+    </div>
+    <div class="col-md-6">
+      <a href="${ interview_url(i='questions/employment-offer.yml') }" class="contract-card">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Employment Offer Letter</h3>
+        <p>Compliant offer letter covering salary, benefits, and terms.</p>
+        <span style="font-size:0.78rem;color:var(--ankar-accent);font-weight:600;margin-top:auto;">Start &rarr;</span>
+      </a>
+    </div>
+    <div class="col-md-6">
+      <a href="${ interview_url(i='questions/vendor-agreement.yml') }" class="contract-card">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3>Vendor Agreement</h3>
+        <p>Supplier / vendor contract covering delivery, payment, and warranties.</p>
+        <span style="font-size:0.78rem;color:var(--ankar-accent);font-weight:600;margin-top:auto;">Start &rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="alert alert-info" style="font-size:0.85rem;">
+    <strong>Note:</strong> All generated documents are drafts for internal use.
+    Please have them reviewed by qualified legal counsel before execution.
+  </div>
+field: dashboard_choice
+buttons:
+  - Exit: exit
+    url: https://www.ankar.com
+---

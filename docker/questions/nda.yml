@@ -1,0 +1,234 @@
+---
+metadata:
+  title: Non-Disclosure Agreement
+  short title: NDA
+  description: Generate a mutual or one-way NDA in minutes.
+  authors:
+    - name: Ankar Legal
+  revision_date: 2025-01-01
+---
+features:
+  css:
+    - /static/custom/css/ankar-theme.css
+  javascript:
+    - /static/custom/js/ankar-ui.js
+  progress bar: True
+  show progress bar percentage: True
+  navigation: True
+  navigation back button: True
+---
+sections:
+  - intro: Overview
+  - parties: Parties
+  - scope: Scope & Term
+  - obligations: Obligations
+  - review: Review & Sign
+---
+objects:
+  - discloser: Individual
+  - recipient: Individual
+---
+mandatory: True
+code: |
+  multi_user = False
+  allow_cron = False
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# SECTION: INTRO
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Non-Disclosure Agreement
+subquestion: |
+  This guided interview will prepare a legally-structured NDA. It typically
+  takes **3–5 minutes** to complete.
+
+  Before you begin, have the following information ready:
+
+  - Full legal names and addresses of both parties
+  - The nature of the confidential information
+  - How long the agreement should last
+field: intro_seen
+section: intro
+---
+question: |
+  What type of NDA do you need?
+fields:
+  - NDA Type: nda_type
+    input type: radio
+    choices:
+      - Mutual (both parties share information): mutual
+      - One-way (only one party shares): one_way
+    default: mutual
+section: intro
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# SECTION: PARTIES
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Disclosing Party
+subquestion: |
+  Enter the details of the party **sharing** the confidential information.
+fields:
+  - Full Legal Name: discloser.name.text
+    hint: e.g. Acme Inc. or John Smith
+  - Title / Role: discloser.title
+    required: False
+    hint: e.g. CEO, Director of Sales
+  - Street Address: discloser.address.address
+  - City: discloser.address.city
+  - State / Province: discloser.address.state
+  - ZIP / Postal Code: discloser.address.zip
+  - Country: discloser.address.country
+    default: United States
+  - Email Address: discloser.email
+    datatype: email
+section: parties
+---
+question: |
+  Receiving Party
+subquestion: |
+  Enter the details of the party **receiving** the confidential information.
+fields:
+  - Full Legal Name: recipient.name.text
+  - Title / Role: recipient.title
+    required: False
+  - Street Address: recipient.address.address
+  - City: recipient.address.city
+  - State / Province: recipient.address.state
+  - ZIP / Postal Code: recipient.address.zip
+  - Country: recipient.address.country
+    default: United States
+  - Email Address: recipient.email
+    datatype: email
+section: parties
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# SECTION: SCOPE & TERM
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Confidential Information
+subquestion: |
+  Describe the subject matter and categories of information to be protected.
+fields:
+  - Purpose of Disclosure: purpose
+    datatype: area
+    rows: 3
+    hint: |
+      e.g. Evaluation of a potential business partnership between the parties.
+  - Categories of Confidential Information: info_categories
+    datatype: checkboxes
+    choices:
+      - Trade secrets
+      - Financial data
+      - Technical / engineering data
+      - Customer lists
+      - Software source code
+      - Business strategies
+      - Personnel information
+      - Other
+    none of the above: False
+  - Describe "Other" (if selected): info_other
+    show if:
+      variable: info_categories['Other']
+      is: True
+    required: False
+section: scope
+---
+question: |
+  Agreement Term
+fields:
+  - Effective Date: effective_date
+    datatype: date
+    default: ${ today() }
+  - Duration (years): duration_years
+    datatype: integer
+    min: 1
+    max: 10
+    default: 3
+  - Governing Law (State): governing_law
+    hint: e.g. Delaware
+    default: Delaware
+section: scope
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# SECTION: OBLIGATIONS
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Obligations & Exceptions
+subquestion: |
+  Select any standard carve-outs and extra obligations to include.
+fields:
+  - Standard Exceptions: exceptions
+    datatype: checkboxes
+    choices:
+      - Publicly available information
+      - Information independently developed
+      - Rightfully received from a third party
+      - Required by court order or law
+    none of the above: False
+    default:
+      - Publicly available information
+      - Information independently developed
+      - Rightfully received from a third party
+      - Required by court order or law
+  - Return or Destroy on Request: return_or_destroy
+    datatype: yesnoradio
+    default: True
+  - Liquidated Damages Clause: liquidated_damages
+    datatype: yesnoradio
+    default: False
+  - Liquidated Damages Amount ($): damages_amount
+    datatype: currency
+    show if: liquidated_damages
+    default: 50000
+section: obligations
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# SECTION: REVIEW
+# ──────────────────────────────────────────────────────────────────────────────
+---
+question: |
+  Review Your NDA
+subquestion: |
+  Please confirm the key details before generating the document.
+
+  | Field | Value |
+  |---|---|
+  | Type | ${ "Mutual" if nda_type == "mutual" else "One-Way" } |
+  | Discloser | ${ discloser.name } |
+  | Recipient | ${ recipient.name } |
+  | Effective Date | ${ format_date(effective_date) } |
+  | Duration | ${ duration_years } year(s) |
+  | Governing Law | ${ governing_law } |
+  | Return / Destroy | ${ "Yes" if return_or_destroy else "No" } |
+  | Liquidated Damages | ${ "Yes — $" + '{:,.0f}'.format(damages_amount) if liquidated_damages else "No" } |
+
+  Click **Generate NDA** to create your document.
+field: review_confirmed
+section: review
+buttons:
+  - Generate NDA: True
+---
+# ──────────────────────────────────────────────────────────────────────────────
+# FINAL SCREEN
+# ──────────────────────────────────────────────────────────────────────────────
+---
+mandatory: True
+question: |
+  Your NDA Is Ready
+subquestion: |
+  The Non-Disclosure Agreement between **${ discloser.name }** and
+  **${ recipient.name }** has been prepared.
+
+  ${ action_button_html(url_of('download_nda'), label='Download NDA (DOCX)', icon='file-word', color='primary') }
+
+  ---
+  *This document is for internal drafting purposes. Have it reviewed by
+  qualified counsel before execution.*
+buttons:
+  - Start Over: restart
+---
